@@ -4,7 +4,7 @@ Code and analysis artifacts for the paper of the same title.
 
 **Authors:** Ismail Gargouri ([ORCID 0009-0006-4460-0827](https://orcid.org/0009-0006-4460-0827)), Reda Assif, Tarek Elderini ([ORCID 0000-0003-2099-0614](https://orcid.org/0000-0003-2099-0614)). School of Electrical Engineering and Computer Science, University of North Dakota, Grand Forks, ND, USA.
 
-**Archive:** Zenodo DOI 10.5281/zenodo.24913239 (version 2.0.0). **Citation:** see `CITATION.cff`.
+**Archive:** Zenodo DOI 10.5281/zenodo.24957759 (version 2.1.0). **Citation:** see `CITATION.cff`.
 
 ## Abstract
 

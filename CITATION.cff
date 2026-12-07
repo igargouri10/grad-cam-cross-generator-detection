@@ -19,7 +19,7 @@ authors:
     affiliation: "School of Electrical Engineering and Computer Science, University of North Dakota, Grand Forks, ND, USA"
 license: MIT
 repository-code: "https://github.com/igargouri10/grad-cam-cross-generator-detection"
-# doi: "10.5281/zenodo.24913239"  (insert after the Zenodo release is minted)
+doi: "10.5281/zenodo.24957759"
 keywords:
   - "Grad-CAM"
   - "dataset shift"
@@ -40,4 +40,4 @@ preferred-citation:
       family-names: Elderini
       orcid: "https://orcid.org/0000-0003-2099-0614"
   year: 2026
-  notes: "Manuscript under review. Archived artifacts: Zenodo DOI 10.5281/zenodo.24913239."
+  notes: "Manuscript under review. Archived artifacts: Zenodo DOI 10.5281/zenodo.24957759."
