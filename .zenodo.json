@@ -1,0 +1,40 @@
+{
+  "title": "Grad-CAM Spatial Consistency and Error Association Under Face Dataset Shift: code and analysis artifacts",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>Code, trained checkpoints, per-image predictions, native Grad-CAM arrays, SHA-256 provenance manifests and statistical summaries for the paper \"Grad-CAM Spatial Consistency and Error Association Under Face Dataset Shift\". No face image is included; the images must be obtained from the original publishers (CIPLAB Real and Fake Face Detection on Kaggle; Kaggle dataset philosopher0808/real-vs-ai-generated-faces-dataset, version 1).</p><p>Abstract: Spatial agreement between saliency maps is sometimes read as evidence that an image classifier is reliable. We test this reading in a retrospective study of two fixed face-classification checkpoints, a compact convolutional network (CustomCNN) and EfficientNet-B0. The source data are real photographs and expert Photoshop manipulations; the target data are 1,031 images labeled Stable Diffusion and 500 images labeled FFHQ by a public dataset uploader, all matched by SHA-256 to the recovered download. We recomputed predictions and Grad-CAM maps with identical preprocessing, compared 72 disjoint shared-anchor image triplets, and measured centroid drift against a validation-only reference. EfficientNet-B0's ROC-AUC fell from 0.799 to 0.394. CustomCNN's rose from 0.513 to 0.675 even though it labeled every image real at the 0.5 threshold. None of the eight spatial-comparison tests survived Holm correction, and across 100 pairing seeds the sign of the overlap difference changed for both checkpoints. Among EfficientNet-B0 target images, drift correlated negatively with errors for real-labeled images (rho = -0.506) and positively for synthetic-labeled images (rho = +0.444), so the pooled correlation (+0.154) hides two opposite relations. Pooled saliency associations and overlap scores therefore need class-specific, threshold-aware reporting before they can support reliability claims. The study does not establish a general detector, a causal effect of the generator, or the faithfulness of Grad-CAM.</p>",
+  "creators": [
+    {
+      "name": "Gargouri, Ismail",
+      "affiliation": "School of Electrical Engineering and Computer Science, University of North Dakota, Grand Forks, ND, USA",
+      "orcid": "0009-0006-4460-0827"
+    },
+    {
+      "name": "Assif, Reda",
+      "affiliation": "School of Electrical Engineering and Computer Science, University of North Dakota, Grand Forks, ND, USA"
+    },
+    {
+      "name": "Elderini, Tarek",
+      "affiliation": "School of Electrical Engineering and Computer Science, University of North Dakota, Grand Forks, ND, USA",
+      "orcid": "0000-0003-2099-0614"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Grad-CAM",
+    "dataset shift",
+    "face manipulation detection",
+    "saliency evaluation",
+    "synthetic image detection",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/igargouri10/grad-cam-cross-generator-detection",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Source code (*.py) is also licensed under the MIT License (LICENSE). Data artifacts and checkpoints are under CC BY-NC-SA 4.0 (LICENSE.data) because they derive from CC BY-NC-SA 4.0 and non-commercial source images. This record contains no face images."
+}

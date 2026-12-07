@@ -1,0 +1,12 @@
+{
+  "python": "3.13.11 (tags/v3.13.11:6278944, Dec  5 2025, 16:26:58) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "tensorflow": "2.21.0",
+    "keras": "3.14.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "pillow": "12.2.0"
+  }
+}

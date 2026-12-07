@@ -1,0 +1,30 @@
+Data artifacts and model checkpoints: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Ismail Gargouri, Reda Assif, and Tarek Elderini
+
+Scope. This license covers the non-code artifacts in this repository:
+  - revision/runs/** (per-image predictions, native Grad-CAM arrays (cams.npz), metadata,
+    derived per-image tables, pairing manifests, statistical summaries)
+  - revision/archive/recovered_outputs/splits/*.csv and per_image_predictions.csv
+  - revision/source_sha256_manifest.csv, revision/target_provenance_manifest.csv,
+    revision/provenance_verification.json, revision/validation_report.json,
+    revision/environment_versions.json
+  - analysis/threshold_sensitivity.json
+  - figures/* (aggregate figures; they contain no face image)
+  - revision/archive/recovered_outputs/models/*.keras (trained checkpoints)
+
+Source code (*.py) is under the MIT License in LICENSE.
+
+Why NonCommercial-ShareAlike. The checkpoints were trained on, and the per-image artifacts
+were computed from, the CIPLAB "Real and Fake Face Detection" dataset (Kaggle, CC BY-NC-SA 4.0)
+and images labeled FFHQ (individual Flickr licenses permitting non-commercial use; FFHQ
+metadata under CC BY-NC-SA 4.0). To stay compatible with those terms, the artifacts are
+released for non-commercial use under the same license. The EfficientNet-B0 checkpoint was
+initialized from ImageNet weights distributed with Keras.
+
+This repository contains no face image. The images themselves are not redistributed and
+remain under their original terms; obtain them from the original publishers (see README.md).
+FFHQ's maintainers ask that the data not be used to develop facial-recognition technology.
+
+Full legal text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode

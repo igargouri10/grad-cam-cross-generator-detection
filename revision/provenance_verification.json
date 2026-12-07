@@ -1,0 +1,8 @@
+{
+  "target_files": 1531,
+  "matched": 1531,
+  "source_files": 2041,
+  "exact_source_target_overlaps": [],
+  "dataset": "philosopher0808/real-vs-ai-generated-faces-dataset",
+  "version": 1
+}

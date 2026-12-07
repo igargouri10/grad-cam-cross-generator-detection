@@ -1,0 +1,9 @@
+# Only for re-running inference and Grad-CAM (revision/extract_verified.py); needs the images.
+# Exact versions of the paper's run (revision/environment_versions.json), Python 3.13.11.
+tensorflow==2.21.0
+keras==3.14.0
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+scikit-learn==1.8.0
+pillow==12.2.0

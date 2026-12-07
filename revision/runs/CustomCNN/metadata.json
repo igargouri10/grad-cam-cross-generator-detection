@@ -1,0 +1,15 @@
+{
+  "model": "CustomCNN",
+  "checkpoint_sha256": "0b0b6c8ff8f3ffc091e8252b3f0e3610c52145afd29f13adcd2c00e7ddf38b5e",
+  "tensorflow": "2.21.0",
+  "parameters": 128449,
+  "layer": "conv_final",
+  "native_shape": [
+    56,
+    56
+  ],
+  "resize": "bilinear",
+  "target": "sigmoid fake probability",
+  "elapsed_seconds": 33.945388078689575,
+  "batch_equivalence": "passed"
+}

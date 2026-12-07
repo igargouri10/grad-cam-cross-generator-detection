@@ -1,0 +1,15 @@
+{
+  "model": "EfficientNetB0",
+  "checkpoint_sha256": "d1d32f83f4277be7fbba66463a5571ac1cca8ba02e4d1b11e0acf85cff9a24b4",
+  "tensorflow": "2.21.0",
+  "parameters": 4050852,
+  "layer": "top_conv",
+  "native_shape": [
+    7,
+    7
+  ],
+  "resize": "bilinear",
+  "target": "sigmoid fake probability",
+  "elapsed_seconds": 58.88095426559448,
+  "batch_equivalence": "passed"
+}

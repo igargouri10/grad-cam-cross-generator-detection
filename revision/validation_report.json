@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "CustomCNN: counts, maps, labels, archived predictions, independent AUC, disjoint pairing, paired summaries PASS",
+    "EfficientNetB0: counts, maps, labels, archived predictions, independent AUC, disjoint pairing, paired summaries PASS",
+    "Target provenance and exact cross-domain duplicate audit PASS",
+    "Paper headline values (ROC-AUC, drift-error rho) and no Holm-significant spatial test PASS"
+  ]
+}
