@@ -1,0 +1,193 @@
+"""LaTeX tables for the image-based post-hoc checks (aggregate statistics only).
+Usage: python analysis/images/make_image_tables.py > image_tables.tex
+"""
+import json
+from pathlib import Path
+
+RES = Path(__file__).resolve().parents[2] / 'analysis/results/images'
+NAME = {'CustomCNN': 'CustomCNN', 'EfficientNetB0': 'EfficientNet-B0'}
+
+
+def f(x, d=3):
+    s = f'{x:+.{d}f}' if round(x, d) != 0 else f'{0:.{d}f}'
+    return s.replace('-', '$-$')
+
+
+def ci(c, d=3):
+    return f'[{f(c[0], d)}, {f(c[1], d)}]'.replace('+', '')
+
+
+def removal():
+    B = json.loads((RES / 'exp_b_faithfulness.json').read_text())
+    sub = [('source_real', 'Source real'), ('source_fake', 'Source manip.'), ('target_FFHQ', 'FFHQ-labeled'), ('target_SD', 'SD-labeled')]
+    out = []
+    for m in ['CustomCNN', 'EfficientNetB0']:
+        for j, (k, lab) in enumerate(sub):
+            g = B[m]['gain_vs_random'][k]
+            cells = []
+            for meas in ['deletion', 'insertion', 'morf', 'lerf']:
+                r = g[meas]
+                star = '$^{*}$' if r['holm_p_32'] < .05 else ''
+                cells.append(f"{f(r['mean_gain'])} {ci(r['ci'])}{star}")
+            out.append(f"{NAME[m] if j == 0 else ''} & {lab} & " + ' & '.join(cells) + r' \\')
+        if m == 'CustomCNN':
+            out.append(r'\midrule')
+    return '\n'.join(out)
+
+
+def methods():
+    D = json.loads((RES / 'exp_cd_methods.json').read_text())
+    lab = {'gradcam': 'Grad-CAM (paper)', 'gradcampp': 'Grad-CAM++', 'layercam': 'LayerCAM', 'scorecam': 'Score-CAM$^{\\dagger}$', 'ig': 'Integrated Gradients',
+           'gradcam_block5c_add': 'Grad-CAM, 14$\\times$14', 'layercam_block5c_add': 'LayerCAM, 14$\\times$14',
+           'gradcam_block3b_add': 'Grad-CAM, 28$\\times$28', 'layercam_block3b_add': 'LayerCAM, 28$\\times$28'}
+    out = []
+    for m in ['CustomCNN', 'EfficientNetB0']:
+        thr = '0.5' if m == 'EfficientNetB0' else 'val_youden'
+        for j, (key, r) in enumerate(D[m].items()):
+            s = r['spatial18']
+            nsig = sum(1 for v in s.values() if v.get('holm_p_18', 1) < .05)
+            dirs = {('+' if v['dz_agreement'] > 0 else '$-$') for v in s.values() if v.get('holm_p_18', 1) < .05}
+            def dz(k):
+                v = s[k]
+                star = '$^{*}$' if v.get('holm_p_18', 1) < .05 else ''
+                return f"{f(v['dz_agreement'], 2)}{star}"
+            de = r['drift_error'][thr]
+            rho = lambda k: 'n/a' if de[k]['rho'] is None else f(de[k]['rho'])
+            agree = r['rank_agreement_with_gradcam']['median']
+            out.append(f"{NAME[m] if j == 0 else ''} & {lab[key]} & {f(agree, 2) if key != 'gradcam' else '1'} & {s['iou_0.5']['n']} & "
+                       f"{dz('iou_0.5')} & {dz('centroid')} & {dz('spearman_map')} & {dz('emd_7x7')} & {nsig} ({''.join(sorted(dirs)) or '--'}) & {rho('0')} & {rho('1')} \\\\")
+        if m == 'CustomCNN':
+            out.append(r'\midrule')
+    return '\n'.join(out)
+
+
+def seeds():
+    out = []
+    for m in ['CustomCNN', 'EfficientNetB0']:
+        p = RES / f'exp_f_seeds_{m}.json'
+        if not p.exists():
+            continue
+        S = json.loads(p.read_text())
+        for j, (seed, r) in enumerate(sorted(S.items(), key=lambda x: int(x[0]))):
+            de = r['drift_error']
+            rho = lambda t, k: 'n/a' if de[t][k]['rho'] is None else f(de[t][k]['rho'])
+            sp = r['spatial']
+            out.append(f"{NAME[m] if j == 0 else ''} & {seed} & {r['test_auc']:.3f} & {r['ood_auc']:.3f} & {r['ood_balacc_0.5']:.3f} & "
+                       f"{f(sp['spearman_map']['dz_agreement'], 2)} & {f(sp['emd_7x7']['dz_agreement'], 2)} & "
+                       f"{rho('0.5', '0')} & {rho('0.5', '1')} & {rho('val_youden', '0')} & {rho('val_youden', '1')} \\\\")
+        out.append(r'\midrule')
+    return '\n'.join(out[:-1])
+
+
+
+
+def latex_block():
+    """Complete appendix block (tables S-numbered in the online resources)."""
+    A = json.loads((RES / 'exp_a_sanity.json').read_text())
+    E = json.loads((RES / 'exp_e_near_duplicates.json').read_text())
+    sanity_rows = []
+    for m in ['CustomCNN', 'EfficientNetB0']:
+        ref = A[m]['between_image_reference']
+        for mode in ['cascading', 'independent']:
+            for j, r in enumerate(A[m][mode]):
+                sanity_rows.append(f"{NAME[m] if (mode == 'cascading' and j == 0) else ''} & {mode if j == 0 else ''} & {r['block'].replace('_', ' ')} & "
+                                   f"{f(r['spearman']['median'], 2)} [{f(r['spearman']['q25'], 2)}, {f(r['spearman']['q75'], 2)}] & {f(r['ssim']['median'], 2)} & {r['share_empty_randomized']:.2f} \\\\".replace('[+', '[').replace(', +', ', '))
+        sanity_rows.append(f" & \\multicolumn{{2}}{{l}}{{two different images}} & {f(ref['spearman']['median'], 2)} & {f(ref['ssim']['median'], 2)} & -- \\\\")
+        if m == 'CustomCNN':
+            sanity_rows.append(r'\midrule')
+    seeds_rows = seeds()
+    blk = r"""% BEGIN IMAGE TABLES (generated by analysis/images/make_image_tables.py; do not edit by hand)
+\shortonly{%
+\begin{wfigure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_sanity_faithfulness.pdf}
+\caption{Post hoc. (a, b) Parameter randomization: median (line) and interquartile range (band) of the Spearman correlation between each image's original Grad-CAM map and its map after re-initializing blocks cumulatively from the output (cascading) or one at a time (independent); 400 images, three random draws. The dotted line is the median correlation between the original maps of two different images. (c) Removal tests: gain in fake probability of Grad-CAM over a random map on the same grid, by subset, with 95\% bootstrap intervals. Positive values favor Grad-CAM. Filled markers survive Holm correction across the 32 tests.}
+\label{fig:sanity}
+\end{wfigure}
+}
+\begin{wfigure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_method_robustness.pdf}
+\caption{Post hoc. EfficientNet-B0 results for each attribution method and layer. (a) Standardized paired effect $d_z$ (seed-0 triplets) for map rank correlation and earth mover's distance, oriented so that negative values mean less agreement across datasets, with 95\% bootstrap intervals; filled markers survive Holm correction within the method's 18 tests. (b) Within-class Spearman correlation between centroid drift and 0.5-threshold error on target images, with 95\% bootstrap intervals. Score-CAM uses the 688-image subset.}
+\label{fig:methods}
+\end{wfigure}
+
+\begin{wtable}[ht]
+\centering
+\caption{Post-hoc parameter-randomization tests (400 images, three draws). Spearman: median [interquartile range] correlation between the original and the randomized Grad-CAM map on the native grid; SSIM: median on the 56$\times$56 grid; Empty: share of randomized maps that are empty (empty maps inflate SSIM). Blocks are listed from the output downwards. The reference row compares the original maps of two different images.}
+\label{tab:sanity}
+\footnotesize
+\fitwidth{\begin{tabular}{llllll}
+\toprule
+Checkpoint & Mode & Block & Spearman & SSIM & Empty \\
+\midrule
+""" + '\n'.join(sanity_rows) + r"""
+\bottomrule
+\end{tabular}}
+\end{wtable}
+
+\begin{wtable}[ht]
+\centering
+\caption{Post-hoc removal tests on 400 images (100 per subset): gain of Grad-CAM over a random map on the same native grid, in fake probability, with 95\% bootstrap intervals. Positive values favor Grad-CAM (deletion and MoRF: faster drop; insertion: faster rise; LeRF: slower drop). $^{*}$: $p_{\mathrm{Holm}}<0.05$ across the 32 tests. EfficientNet-B0 rows exclude the 8 images with empty maps.}
+\label{tab:removal}
+\footnotesize
+\fitwidth{\begin{tabular}{llcccc}
+\toprule
+Checkpoint & Subset & Deletion & Insertion & ROAD MoRF & ROAD LeRF \\
+\midrule
+""" + removal() + r"""
+\bottomrule
+\end{tabular}}
+\end{wtable}
+
+\begin{wtable}[ht]
+\centering
+\caption{Post hoc: the seed-0 agreement tests and the drift--error correlations recomputed with other attribution methods and layers. Agree.: median per-image rank correlation with the paper's Grad-CAM map. $d_z$ is oriented so that negative values mean less agreement across datasets; $^{*}$: $p_{\mathrm{Holm}}<0.05$ within the method's 18 tests (9 measures $\times$ 2 checkpoints; CustomCNN's paper-layer map is used in the layer families). Sig.: number of the 9 measures that survive, with their direction. $\rho$: Spearman correlation between centroid drift and error on target images, by true label, at 0.5 (EfficientNet-B0) or at the validation-selected threshold (CustomCNN, whose 0.5 errors are constant within each class). $^{\dagger}$Score-CAM: 688-image subset (all triplet images, the drift reference, 400 target images).}
+\label{tab:methods}
+\footnotesize
+\fitwidth{\begin{tabular}{llcccccccrr}
+\toprule
+ & & & & \multicolumn{4}{c}{$d_z$} & & \multicolumn{2}{c}{$\rho$, drift vs error} \\
+Checkpoint & Map & Agree. & $n$ & IoU@0.5 & Centroid & Rank corr. & EMD & Sig. & FFHQ & SD \\
+\midrule
+""" + methods() + r"""
+\bottomrule
+\end{tabular}}
+\end{wtable}
+"""
+    if seeds_rows:
+        blk += r"""
+\begin{wtable}[ht]
+\centering
+\caption{Post hoc: checkpoints retrained from scratch with the recovered recipe and different seeds, evaluated like the archived checkpoints. $d_z$: seed-0 triplet effect, negative = less agreement across datasets. $\rho$: within-class Spearman correlation between Grad-CAM drift and target error at 0.5 and at the run's own validation-selected threshold (n/a: error constant within the class).}
+\label{tab:seeds}
+\footnotesize
+\fitwidth{\begin{tabular}{lcccccccccc}
+\toprule
+ & & \multicolumn{3}{c}{ROC-AUC / bal. acc.} & \multicolumn{2}{c}{$d_z$} & \multicolumn{2}{c}{$\rho$ at 0.5} & \multicolumn{2}{c}{$\rho$ at val. thr.} \\
+Checkpoint & Seed & Source & Target & Target BA & Rank corr. & EMD & FFHQ & SD & FFHQ & SD \\
+\midrule
+""" + seeds_rows + r"""
+\bottomrule
+\end{tabular}}
+\end{wtable}
+"""
+    blk += '% END IMAGE TABLES'
+    return blk
+
+
+def patch_appendix(path):
+    p = Path(path)
+    s = p.read_text()
+    a, b = s.find('% BEGIN IMAGE TABLES'), s.find('% END IMAGE TABLES')
+    blk = latex_block()
+    s = s[:a] + blk + s[b + len('% END IMAGE TABLES'):] if a >= 0 else s.rstrip() + '\n\n' + blk + '\n'
+    p.write_text(s)
+
+
+if __name__ == '__main__':
+    import sys
+    if len(sys.argv) > 1:
+        patch_appendix(sys.argv[1])
+    else:
+        print(latex_block())

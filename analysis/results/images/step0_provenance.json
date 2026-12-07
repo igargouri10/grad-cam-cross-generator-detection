@@ -1,0 +1,31 @@
+{
+  "source": {
+    "listed": 2041,
+    "found": 2041,
+    "missing": 0,
+    "sha256_match": 2041,
+    "sha256_mismatch": 0,
+    "by_split": {
+      "train": {
+        "listed": 1428,
+        "match": 1428
+      },
+      "val": {
+        "listed": 306,
+        "match": 306
+      },
+      "test": {
+        "listed": 307,
+        "match": 307
+      }
+    }
+  },
+  "target": {
+    "listed": 1531,
+    "sha256_match": 1531,
+    "missing": 0,
+    "sha256_mismatch": 0,
+    "staged_to": "work/ood/data/diffusion_faces (local only)",
+    "ood_csv_rows_resolved": 1531
+  }
+}

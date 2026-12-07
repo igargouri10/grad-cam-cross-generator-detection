@@ -1,17 +1,17 @@
 # MANIFEST
 
-Staging copy prepared 6 December 2026. Not a git repository yet; nothing has been pushed or published.
+Staging copy prepared 6 December 2026; v2.1.0 additions (post-hoc analyses, figures 5-6) added the same day; image-based post-hoc checks (`analysis/images/`, `analysis/results/images/`, figures 7-8) added 7 December 2026. Not a git repository yet; nothing has been pushed or published.
 
-**Files:** 52 (including this one). **Total size:** 74.92 MB excluding MANIFEST.md. Largest file: EfficientNetB0_best.keras (49.3 MB, below GitHub's 100 MB limit; GitHub warns above 50 MB).
+**Files:** 92 (including this one). **Total size:** 76.14 MB excluding MANIFEST.md. Largest file: EfficientNetB0_best.keras (49.3 MB, below GitHub's 100 MB limit; GitHub warns above 50 MB).
 
 | File | Size | Why included |
 |---|---|---|
 | `.gitignore` | 0.5 kB | Keeps images, datasets, secrets and caches out of git |
-| `.zenodo.json` | 3.5 kB | Zenodo deposit metadata |
-| `CITATION.cff` | 3.2 kB | Citation metadata (authors, ORCIDs, v1.0.0) |
+| `.zenodo.json` | 3.2 kB | Zenodo deposit metadata |
+| `CITATION.cff` | 3.4 kB | Citation metadata (authors, ORCIDs, v2.1.0) |
 | `LICENSE` | 1.1 kB | MIT license for code |
 | `LICENSE.data` | 1.8 kB | CC BY-NC-SA 4.0 for data artifacts, figures and checkpoints |
-| `README.md` | 6.6 kB | Overview, authors, abstract, reproduction and data-access instructions |
+| `README.md` | 9.4 kB | Overview, authors, abstract, reproduction and data-access instructions |
 | `analysis/make_figures.py` | 6.1 kB | Regenerates the four paper figures from aggregate outputs |
 | `analysis/threshold_sensitivity.json` | 1.9 kB | Its output (reported in the paper) |
 | `analysis/threshold_sensitivity.py` | 1.2 kB | Post-hoc validation-only Youden threshold check |
@@ -23,7 +23,21 @@ Staging copy prepared 6 December 2026. Not a git repository yet; nothing has bee
 | `figures/fig3_drift_by_class.png` | 94.4 kB | Paper figure (aggregate maps/plots; no face image) |
 | `figures/fig4_pool_decomposition.pdf` | 15.3 kB | Paper figure (aggregate maps/plots; no face image) |
 | `figures/fig4_pool_decomposition.png` | 75.5 kB | Paper figure (aggregate maps/plots; no face image) |
-| `requirements-inference.txt` | 0.3 kB | Pinned packages for re-running inference (TensorFlow 2.21) |
+| `analysis/README_extra.md` | 3.4 kB | How to run the v2.1.0 post-hoc analyses |
+| `analysis/extra_analyses.py` | 20.7 kB | Post-hoc: calibration, shift detection, other agreement measures, incremental value, power |
+| `analysis/extra_drift_sensitivity.py` | 3.0 kB | Post-hoc: drift-reference and threshold sensitivity |
+| `analysis/make_extra_figures.py` | 4.5 kB | Figures 5 and 6 (aggregate; no face image) |
+| `analysis/results/drift_sensitivity.json` | 7.3 kB | Post-hoc analysis output (v2.1.0) |
+| `analysis/results/extra_analyses.json` | 37.8 kB | Post-hoc analysis output (v2.1.0) |
+| `analysis/results/pairing_sensitivity_altmetrics_CustomCNN.csv` | 11.2 kB | Post-hoc analysis output (v2.1.0) |
+| `analysis/results/pairing_sensitivity_altmetrics_EfficientNetB0.csv` | 10.8 kB | Post-hoc analysis output (v2.1.0) |
+| `analysis/results/reliability_bins.csv` | 2.9 kB | Post-hoc analysis output (v2.1.0) |
+| `analysis/results/spatial_alt_metrics_seed0.csv` | 5.7 kB | Post-hoc analysis output (v2.1.0) |
+| `figures/fig5_spatial_effects.pdf` | 22.1 kB | Paper figure (aggregate plots; no face image) |
+| `figures/fig5_spatial_effects.png` | 116.0 kB | Paper figure (aggregate plots; no face image) |
+| `figures/fig6_reliability.pdf` | 20.7 kB | Paper figure (aggregate plots; no face image) |
+| `figures/fig6_reliability.png` | 148.3 kB | Paper figure (aggregate plots; no face image) |
+| `requirements-inference.txt` | 0.4 kB | Pinned packages for re-running inference (TensorFlow 2.21) and the image-based checks |
 | `requirements.txt` | 0.4 kB | Packages for the statistics, validation and figures |
 | `revision/analyze_verified.py` | 5.9 kB | Main statistics: ROC-AUC with bootstrap CIs, paired IoU/centroid tests, Holm, pairing seeds, drift-error correlations |
 | `revision/archive/recovered_outputs/models/CustomCNN_v3_1_best.keras` | 1.62 MB | Evaluated CustomCNN v3.1 checkpoint (SHA-256 in metadata.json) |
@@ -57,6 +71,32 @@ Staging copy prepared 6 December 2026. Not a git repository yet; nothing has bee
 | `revision/validate_revision.py` | 3.5 kB | Consistency checks; manuscript-text check replaced by a check of the paper's headline values (the manuscript file is not in the repo) |
 | `revision/validation_report.json` | 0.4 kB | Output of validate_revision.py (regenerated in staging, all PASS) |
 | `revision/verify_provenance.py` | 1.8 kB | SHA-256 provenance and duplicate audit; added --source-root so it runs from repo-relative paths |
+| `analysis/images/README.md` | 3.5 kB | How to run the image-based post-hoc checks (v2.1.0) |
+| `analysis/images/camlib.py` | 4.9 kB | Shared preprocessing, target score, Grad-CAM, Grad-CAM++ and LayerCAM (copied definitions from revision/extract_verified.py) |
+| `analysis/images/exp_a_sanity.py` | 7.4 kB | Post-hoc: cascading and independent parameter randomization |
+| `analysis/images/exp_b_faithfulness.py` | 7.9 kB | Post-hoc: deletion, insertion and ROAD vs random and central maps |
+| `analysis/images/exp_cd_analysis.py` | 10.0 kB | Post-hoc: 18 agreement tests and drift-error correlations for every method and layer |
+| `analysis/images/exp_e_near_duplicates.py` | 7.5 kB | Post-hoc: pHash/dHash near-duplicate audit (no face recognition; pair list stays local) |
+| `analysis/images/exp_f_seeds.py` | 8.4 kB | Post-hoc: retraining with several seeds (checkpoints stay local) |
+| `analysis/images/extract_methods.py` | 6.4 kB | Post-hoc: Grad-CAM++, LayerCAM, Score-CAM, Integrated Gradients, earlier layers (per-image maps stay local) |
+| `analysis/images/make_image_figures.py` | 7.0 kB | Figures 7 and 8 (aggregate; no face image) |
+| `analysis/images/make_image_tables.py` | 10.1 kB | Appendix tables of the image-based checks |
+| `analysis/images/road.py` | 2.6 kB | ROAD noisy linear imputation (MoRF/LeRF) |
+| `analysis/images/step0_provenance.py` | 3.7 kB | Image-based check 0a: SHA-256 verification of all source and target images |
+| `analysis/images/step0_reproduce.py` | 3.7 kB | Image-based check 0b: reproduction gate for probabilities and Grad-CAM maps |
+| `analysis/results/images/exp_a_sanity.json` | 35.7 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/exp_b_faithfulness.json` | 55.0 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/exp_cd_methods.json` | 98.2 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/exp_cd_methods_summary.csv` | 25.1 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/exp_e_near_duplicates.json` | 3.4 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/exp_f_seeds_CustomCNN.json` | 12.8 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/exp_f_seeds_EfficientNetB0.json` | 5.4 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/step0_provenance.json` | 0.6 kB | Image-based post-hoc check output (aggregate only) |
+| `analysis/results/images/step0_reproduction.json` | 1.1 kB | Image-based post-hoc check output (aggregate only) |
+| `figures/fig7_sanity_faithfulness.pdf` | 34.9 kB | Paper figure (aggregate plots; no face image) |
+| `figures/fig7_sanity_faithfulness.png` | 254.0 kB | Paper figure (aggregate plots; no face image) |
+| `figures/fig8_method_robustness.pdf` | 38.5 kB | Paper figure (aggregate plots; no face image) |
+| `figures/fig8_method_robustness.png` | 134.4 kB | Paper figure (aggregate plots; no face image) |
 | `MANIFEST.md` | (this file) | This file |
 
 ## Excluded and why

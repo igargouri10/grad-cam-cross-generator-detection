@@ -1,0 +1,1196 @@
+{
+  "subset": {
+    "n": 400,
+    "seed": 2026,
+    "composition": "100 per source-test class and target class"
+  },
+  "draws": 3,
+  "CustomCNN": {
+    "original_empty": 0,
+    "between_image_reference": {
+      "spearman": {
+        "n": 400,
+        "median": 0.13616737173096974,
+        "q25": 0.058286646033876385,
+        "q75": 0.21793357783177103,
+        "mean": 0.14159530930133676
+      },
+      "ssim": {
+        "n": 400,
+        "median": 0.05562929021097938,
+        "q25": 0.02924512763971282,
+        "q75": 0.0828501636735309,
+        "mean": 0.06485151966961168
+      }
+    },
+    "cascading": [
+      {
+        "block": "logit",
+        "layers_reinitialized": 1,
+        "spearman": {
+          "n": 400,
+          "median": 0.026944016743724594,
+          "q25": -0.05712703578035741,
+          "q75": 0.11554035547007052,
+          "mean": 0.02706970564342443
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.056860560138446974,
+          "q25": 0.018864856027552727,
+          "q75": 0.10036950672087516,
+          "mean": 0.06383453511298823
+        },
+        "share_empty_randomized": 0.005833333333333334,
+        "median_abs_dprob": 0.030488431453704834,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.004696813856511775,
+            "ssim_median": 0.05481587501502501
+          },
+          "source_fake": {
+            "spearman_median": 0.019969117323306702,
+            "ssim_median": 0.04559782172022767
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.014880603848156405,
+            "ssim_median": 0.06299565129231272
+          },
+          "target_SD": {
+            "spearman_median": 0.05873997349440799,
+            "ssim_median": 0.06290349530955483
+          }
+        }
+      },
+      {
+        "block": "dense_head",
+        "layers_reinitialized": 3,
+        "spearman": {
+          "n": 400,
+          "median": 0.0022334583172582715,
+          "q25": -0.07914419724680288,
+          "q75": 0.11671218014595731,
+          "mean": 0.013183992816356203
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.049721844232168376,
+          "q25": 0.021940867484572572,
+          "q75": 0.08498006004539777,
+          "mean": 0.05689816136376719
+        },
+        "share_empty_randomized": 0.0025,
+        "median_abs_dprob": 0.09062227110068004,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.006674665786688328,
+            "ssim_median": 0.04376209067874795
+          },
+          "source_fake": {
+            "spearman_median": -0.006147064908056964,
+            "ssim_median": 0.04388972314433781
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.019222060142109306,
+            "ssim_median": 0.05158172738242078
+          },
+          "target_SD": {
+            "spearman_median": 0.0519072955822405,
+            "ssim_median": 0.058313738551456606
+          }
+        }
+      },
+      {
+        "block": "conv_final",
+        "layers_reinitialized": 5,
+        "spearman": {
+          "n": 400,
+          "median": 0.04165524610401984,
+          "q25": -0.03790342555402365,
+          "q75": 0.14884927844965304,
+          "mean": 0.057981939709606536
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.035454757471537354,
+          "q25": 0.004807982386597756,
+          "q75": 0.08470119277580654,
+          "mean": 0.0476755411868548
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.18726468086242676,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": 0.02983215021457635,
+            "ssim_median": 0.03883026635168541
+          },
+          "source_fake": {
+            "spearman_median": 0.01554191816031119,
+            "ssim_median": 0.021573636685235528
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.0012215958936109483,
+            "ssim_median": 0.02693208231667341
+          },
+          "target_SD": {
+            "spearman_median": 0.1582147862952501,
+            "ssim_median": 0.06826856466074485
+          }
+        }
+      },
+      {
+        "block": "conv2",
+        "layers_reinitialized": 7,
+        "spearman": {
+          "n": 400,
+          "median": 0.11364813542695609,
+          "q25": -0.0011281746895286336,
+          "q75": 0.2307641903256901,
+          "mean": 0.12405818280018427
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.10256834944093082,
+          "q25": 0.06643771310752788,
+          "q75": 0.1414024644580571,
+          "mean": 0.107924761529809
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.16572831074396768,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": 0.12420191399546662,
+            "ssim_median": 0.10320970385982083
+          },
+          "source_fake": {
+            "spearman_median": 0.09306169667770253,
+            "ssim_median": 0.10432233588642112
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.0626384241815687,
+            "ssim_median": 0.09343800032934842
+          },
+          "target_SD": {
+            "spearman_median": 0.22968502399178609,
+            "ssim_median": 0.10600500713867811
+          }
+        }
+      },
+      {
+        "block": "conv1",
+        "layers_reinitialized": 9,
+        "spearman": {
+          "n": 400,
+          "median": -0.07727195029874487,
+          "q25": -0.18577032637961863,
+          "q75": 0.023024692309537055,
+          "mean": -0.0822345601678456
+        },
+        "ssim": {
+          "n": 400,
+          "median": -0.007291245511926897,
+          "q25": -0.03431991068015995,
+          "q75": 0.028122723895748554,
+          "mean": 0.002711958365304434
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.15923628211021423,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.10440759534436676,
+            "ssim_median": -0.006650105525357903
+          },
+          "source_fake": {
+            "spearman_median": -0.12660480486486572,
+            "ssim_median": -0.014760317813997493
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.0591328864881992,
+            "ssim_median": -0.002470138037090374
+          },
+          "target_SD": {
+            "spearman_median": -0.06309995108146255,
+            "ssim_median": -0.003931850158044621
+          }
+        }
+      }
+    ],
+    "independent": [
+      {
+        "block": "logit",
+        "layers_reinitialized": 1,
+        "spearman": {
+          "n": 400,
+          "median": 0.026944016743724594,
+          "q25": -0.05712703578035741,
+          "q75": 0.11554035547007052,
+          "mean": 0.02706970564342443
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.056860560138446974,
+          "q25": 0.018864856027552727,
+          "q75": 0.10036950672087516,
+          "mean": 0.06383453511298823
+        },
+        "share_empty_randomized": 0.005833333333333334,
+        "median_abs_dprob": 0.030488431453704834,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.004696813856511775,
+            "ssim_median": 0.05481587501502501
+          },
+          "source_fake": {
+            "spearman_median": 0.019969117323306702,
+            "ssim_median": 0.04559782172022767
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.014880603848156405,
+            "ssim_median": 0.06299565129231272
+          },
+          "target_SD": {
+            "spearman_median": 0.05873997349440799,
+            "ssim_median": 0.06290349530955483
+          }
+        }
+      },
+      {
+        "block": "dense_head",
+        "layers_reinitialized": 2,
+        "spearman": {
+          "n": 400,
+          "median": 0.046157190632111225,
+          "q25": -0.01571565872824825,
+          "q75": 0.12058592791503406,
+          "mean": 0.05210821910428352
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.07594234644066067,
+          "q25": 0.04652346073303194,
+          "q75": 0.10508700692093878,
+          "mean": 0.07656023664726269
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.11414913833141327,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": 0.05464634682111102,
+            "ssim_median": 0.07772009997380451
+          },
+          "source_fake": {
+            "spearman_median": 0.06258138847088068,
+            "ssim_median": 0.06798425868878769
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.04456995403558289,
+            "ssim_median": 0.0854166758862843
+          },
+          "target_SD": {
+            "spearman_median": 0.03068058893465897,
+            "ssim_median": 0.07630988157060595
+          }
+        }
+      },
+      {
+        "block": "conv_final",
+        "layers_reinitialized": 2,
+        "spearman": {
+          "n": 400,
+          "median": 0.03233410108158621,
+          "q25": -0.034927044861502964,
+          "q75": 0.10014815934863151,
+          "mean": 0.02791751599814258
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.028670176924325455,
+          "q25": 0.003390773462914596,
+          "q75": 0.06179106679598341,
+          "mean": 0.03209826617272046
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.1731880654891332,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": 0.03842918076523237,
+            "ssim_median": 0.03032706732379838
+          },
+          "source_fake": {
+            "spearman_median": 0.026632318924179277,
+            "ssim_median": 0.018123010768010407
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.002298270714678722,
+            "ssim_median": 0.030896426848127278
+          },
+          "target_SD": {
+            "spearman_median": 0.07393294643431936,
+            "ssim_median": 0.0413649326364266
+          }
+        }
+      },
+      {
+        "block": "conv2",
+        "layers_reinitialized": 2,
+        "spearman": {
+          "n": 400,
+          "median": -0.06784996015397377,
+          "q25": -0.11723338076313472,
+          "q75": -0.024668967963836715,
+          "mean": -0.07071654768256627
+        },
+        "ssim": {
+          "n": 400,
+          "median": -0.010175325890381857,
+          "q25": -0.030344045088988022,
+          "q75": 0.014550267212451637,
+          "mean": 0.0012865172449489082
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.1588649849096934,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.06774059312597891,
+            "ssim_median": -0.00010576274725137823
+          },
+          "source_fake": {
+            "spearman_median": -0.0869308598718458,
+            "ssim_median": -0.009414155967686268
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.08825753596837238,
+            "ssim_median": -0.014339732239934785
+          },
+          "target_SD": {
+            "spearman_median": -0.03228128360851501,
+            "ssim_median": -0.012457650804397778
+          }
+        }
+      },
+      {
+        "block": "conv1",
+        "layers_reinitialized": 2,
+        "spearman": {
+          "n": 400,
+          "median": 0.2314189993288013,
+          "q25": 0.1627544488015896,
+          "q75": 0.2873394825707407,
+          "mean": 0.21719546481753063
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.1484728439975273,
+          "q25": 0.09351431178732118,
+          "q75": 0.21221157760018944,
+          "mean": 0.15572166948257998
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.06451946000258128,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": 0.2224436727418893,
+            "ssim_median": 0.130216481084425
+          },
+          "source_fake": {
+            "spearman_median": 0.24449220413053802,
+            "ssim_median": 0.14831727290776087
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.20077670873421063,
+            "ssim_median": 0.14123136551302187
+          },
+          "target_SD": {
+            "spearman_median": 0.2533341497089885,
+            "ssim_median": 0.17169389738797788
+          }
+        }
+      }
+    ],
+    "seconds": 261.41951990127563
+  },
+  "EfficientNetB0": {
+    "original_empty": 8,
+    "between_image_reference": {
+      "spearman": {
+        "n": 384,
+        "median": 0.045686814271990034,
+        "q25": -0.13898346341290535,
+        "q75": 0.28663943895967553,
+        "mean": 0.08103567752694626
+      },
+      "ssim": {
+        "n": 400,
+        "median": 0.25560416788077733,
+        "q25": 0.11289737071633645,
+        "q75": 0.4013646495538349,
+        "mean": 0.2737446750416898
+      }
+    },
+    "cascading": [
+      {
+        "block": "dense_out",
+        "layers_reinitialized": 1,
+        "spearman": {
+          "n": 392,
+          "median": -0.07289205617020096,
+          "q25": -0.1573890387446779,
+          "q75": 0.04204971808658564,
+          "mean": -0.05118151898544487
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.14132142029320327,
+          "q25": 0.09127419124676603,
+          "q75": 0.21269171009190418,
+          "mean": 0.1586065415607342
+        },
+        "share_empty_randomized": 0.0025,
+        "median_abs_dprob": 0.2146733601888021,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.08859757923141826,
+            "ssim_median": 0.14057315984083732
+          },
+          "source_fake": {
+            "spearman_median": -0.037873540012312155,
+            "ssim_median": 0.13102562000751994
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.04610842055371818,
+            "ssim_median": 0.15682882984327084
+          },
+          "target_SD": {
+            "spearman_median": -0.09233710229258249,
+            "ssim_median": 0.1397453248021332
+          }
+        }
+      },
+      {
+        "block": "top_conv",
+        "layers_reinitialized": 3,
+        "spearman": {
+          "n": 392,
+          "median": -0.04046290158792301,
+          "q25": -0.12746333608974242,
+          "q75": 0.06471994389263482,
+          "mean": -0.03461022644735864
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.13915003042584276,
+          "q25": 0.0894020075701441,
+          "q75": 0.191820424814241,
+          "mean": 0.1442477392600875
+        },
+        "share_empty_randomized": 0.004166666666666667,
+        "median_abs_dprob": 0.25562964876492816,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.025528250598888025,
+            "ssim_median": 0.1470964168180844
+          },
+          "source_fake": {
+            "spearman_median": -0.030687489579393788,
+            "ssim_median": 0.1211092358341802
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.051139799770960115,
+            "ssim_median": 0.12471287655737581
+          },
+          "target_SD": {
+            "spearman_median": -0.060048983059736376,
+            "ssim_median": 0.16740247957808432
+          }
+        }
+      },
+      {
+        "block": "block7",
+        "layers_reinitialized": 11,
+        "spearman": {
+          "n": 392,
+          "median": -0.018616846281144628,
+          "q25": -0.100281682347683,
+          "q75": 0.08090008433102183,
+          "mean": -0.014824688615722408
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.07657448240753373,
+          "q25": 0.042372583127238836,
+          "q75": 0.12478630415835065,
+          "mean": 0.08510648569452908
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.2911718338727951,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.053668237671208846,
+            "ssim_median": 0.06951257241176088
+          },
+          "source_fake": {
+            "spearman_median": 0.06363623965648077,
+            "ssim_median": 0.08532594865287518
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.04046297065620587,
+            "ssim_median": 0.06475369353271496
+          },
+          "target_SD": {
+            "spearman_median": -0.02050563258554252,
+            "ssim_median": 0.09587167530938132
+          }
+        }
+      },
+      {
+        "block": "block6",
+        "layers_reinitialized": 43,
+        "spearman": {
+          "n": 392,
+          "median": -0.021557306749368864,
+          "q25": -0.10278736250190001,
+          "q75": 0.07976796763254186,
+          "mean": -0.003949648533257093
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.10533051525405973,
+          "q25": 0.07436325624683675,
+          "q75": 0.14279841097533136,
+          "mean": 0.10872866079408022
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.3790738880634308,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.06724928706609026,
+            "ssim_median": 0.09316753110463663
+          },
+          "source_fake": {
+            "spearman_median": 0.0742111031660733,
+            "ssim_median": 0.116171828945177
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.009659435642734863,
+            "ssim_median": 0.10830539894627722
+          },
+          "target_SD": {
+            "spearman_median": -0.05648672518334004,
+            "ssim_median": 0.10341464574278553
+          }
+        }
+      },
+      {
+        "block": "block5",
+        "layers_reinitialized": 67,
+        "spearman": {
+          "n": 392,
+          "median": -0.014744280402401787,
+          "q25": -0.12264275518808383,
+          "q75": 0.09499732092597432,
+          "mean": -0.008832727488345947
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.10550405557111661,
+          "q25": 0.07014543324566609,
+          "q75": 0.1447790225031942,
+          "mean": 0.10546616695479676
+        },
+        "share_empty_randomized": 0.0016666666666666668,
+        "median_abs_dprob": 0.4642194261153539,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.029679842395686787,
+            "ssim_median": 0.0993255218869667
+          },
+          "source_fake": {
+            "spearman_median": 0.07006446339208483,
+            "ssim_median": 0.10857940413217411
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.010545496606211319,
+            "ssim_median": 0.12768393057226549
+          },
+          "target_SD": {
+            "spearman_median": -0.09834412214956603,
+            "ssim_median": 0.08792788000603802
+          }
+        }
+      },
+      {
+        "block": "block4",
+        "layers_reinitialized": 91,
+        "spearman": {
+          "n": 392,
+          "median": -0.044932549398761984,
+          "q25": -0.1528594467664419,
+          "q75": 0.0938021349787734,
+          "mean": -0.030579991653958017
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.07806916658907817,
+          "q25": 0.04315488103522186,
+          "q75": 0.12506950171546188,
+          "mean": 0.08475747396716696
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.4035836656888326,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.10271059007314094,
+            "ssim_median": 0.06670181338097592
+          },
+          "source_fake": {
+            "spearman_median": 0.07028435735686342,
+            "ssim_median": 0.08976686568512336
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.01844211819119115,
+            "ssim_median": 0.08908033472984966
+          },
+          "target_SD": {
+            "spearman_median": -0.09448124209926209,
+            "ssim_median": 0.06715748261002989
+          }
+        }
+      },
+      {
+        "block": "block3",
+        "layers_reinitialized": 107,
+        "spearman": {
+          "n": 392,
+          "median": -0.04324101648437621,
+          "q25": -0.11974730343472002,
+          "q75": 0.05648878495097881,
+          "mean": -0.033088468152457105
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.05801708710939632,
+          "q25": 0.025225746215872417,
+          "q75": 0.0926991105325803,
+          "mean": 0.06487640601238531
+        },
+        "share_empty_randomized": 0.004166666666666667,
+        "median_abs_dprob": 0.5077717105547587,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.052543887026628114,
+            "ssim_median": 0.05573786570140177
+          },
+          "source_fake": {
+            "spearman_median": -0.04100470597256007,
+            "ssim_median": 0.06590276478079365
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.02697940714914096,
+            "ssim_median": 0.06205641185454334
+          },
+          "target_SD": {
+            "spearman_median": -0.04269050118849889,
+            "ssim_median": 0.05021585441143305
+          }
+        }
+      },
+      {
+        "block": "block2",
+        "layers_reinitialized": 123,
+        "spearman": {
+          "n": 392,
+          "median": -0.015591028174263541,
+          "q25": -0.10042321936191483,
+          "q75": 0.0727947711954279,
+          "mean": -0.010118136072813371
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.12715356484354828,
+          "q25": 0.09082039502149536,
+          "q75": 0.17437977723155929,
+          "mean": 0.13316041769720666
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.20064654449621835,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.03004103529657292,
+            "ssim_median": 0.1288685340544088
+          },
+          "source_fake": {
+            "spearman_median": -0.019339628242544107,
+            "ssim_median": 0.11348344823256615
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.02157409968903421,
+            "ssim_median": 0.1386583229403709
+          },
+          "target_SD": {
+            "spearman_median": -0.026892135733014255,
+            "ssim_median": 0.13216044727668763
+          }
+        }
+      },
+      {
+        "block": "block1",
+        "layers_reinitialized": 129,
+        "spearman": {
+          "n": 392,
+          "median": -0.05049531901968249,
+          "q25": -0.1751728495835173,
+          "q75": 0.05124528392774417,
+          "mean": -0.05534411347128059
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.06548672791385729,
+          "q25": 0.03615838668209847,
+          "q75": 0.10235493977830194,
+          "mean": 0.07005115277239797
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.19863943755626678,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.0852698796923399,
+            "ssim_median": 0.0632056365016721
+          },
+          "source_fake": {
+            "spearman_median": -0.035479585095673366,
+            "ssim_median": 0.07521992509643093
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.001961231777365393,
+            "ssim_median": 0.07904839960821358
+          },
+          "target_SD": {
+            "spearman_median": -0.08420538253792903,
+            "ssim_median": 0.04686805157664906
+          }
+        }
+      },
+      {
+        "block": "stem",
+        "layers_reinitialized": 131,
+        "spearman": {
+          "n": 392,
+          "median": -0.01941856428479997,
+          "q25": -0.09763629128556572,
+          "q75": 0.04964038193662794,
+          "mean": -0.023558402892442935
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.12474079038530538,
+          "q25": 0.08413984000113843,
+          "q75": 0.1734969683103624,
+          "mean": 0.13249705376227286
+        },
+        "share_empty_randomized": 0.0,
+        "median_abs_dprob": 0.1983362634976705,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.03285174479093118,
+            "ssim_median": 0.12960491026397047
+          },
+          "source_fake": {
+            "spearman_median": -0.02238420710049296,
+            "ssim_median": 0.1178082465135324
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.007645696734546417,
+            "ssim_median": 0.1234385229127129
+          },
+          "target_SD": {
+            "spearman_median": -0.014958176492251032,
+            "ssim_median": 0.12588464047758352
+          }
+        }
+      }
+    ],
+    "independent": [
+      {
+        "block": "dense_out",
+        "layers_reinitialized": 1,
+        "spearman": {
+          "n": 392,
+          "median": -0.07289205617020096,
+          "q25": -0.1573890387446779,
+          "q75": 0.04204971808658564,
+          "mean": -0.05118151898544487
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.14132142029320327,
+          "q25": 0.09127419124676603,
+          "q75": 0.21269171009190418,
+          "mean": 0.1586065415607342
+        },
+        "share_empty_randomized": 0.0025,
+        "median_abs_dprob": 0.2146733601888021,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.08859757923141826,
+            "ssim_median": 0.14057315984083732
+          },
+          "source_fake": {
+            "spearman_median": -0.037873540012312155,
+            "ssim_median": 0.13102562000751994
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.04610842055371818,
+            "ssim_median": 0.15682882984327084
+          },
+          "target_SD": {
+            "spearman_median": -0.09233710229258249,
+            "ssim_median": 0.1397453248021332
+          }
+        }
+      },
+      {
+        "block": "top_conv",
+        "layers_reinitialized": 2,
+        "spearman": {
+          "n": 392,
+          "median": -0.05266009200314943,
+          "q25": -0.1497742213514581,
+          "q75": 0.07556993235598566,
+          "mean": -0.03893889949562891
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.177695356049137,
+          "q25": 0.11537949285036424,
+          "q75": 0.25797584269765195,
+          "mean": 0.19296339109305471
+        },
+        "share_empty_randomized": 0.0033333333333333335,
+        "median_abs_dprob": 0.1560362825791041,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.05706079795230637,
+            "ssim_median": 0.20163995629435438
+          },
+          "source_fake": {
+            "spearman_median": -0.04938541850554993,
+            "ssim_median": 0.15979204525241503
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.03981624227273616,
+            "ssim_median": 0.1778422925896285
+          },
+          "target_SD": {
+            "spearman_median": -0.06591188925515686,
+            "ssim_median": 0.17316424926461502
+          }
+        }
+      },
+      {
+        "block": "block7",
+        "layers_reinitialized": 8,
+        "spearman": {
+          "n": 392,
+          "median": 0.022435982063767883,
+          "q25": -0.05794294999649651,
+          "q75": 0.12056854276239343,
+          "mean": 0.027484762017122844
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.21932485129903628,
+          "q25": 0.14030601293982686,
+          "q75": 0.2943321768338195,
+          "mean": 0.22665141738367203
+        },
+        "share_empty_randomized": 0.0775,
+        "median_abs_dprob": 0.2238775889078776,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": 0.0424146531468116,
+            "ssim_median": 0.271126016137925
+          },
+          "source_fake": {
+            "spearman_median": 0.058023811343441284,
+            "ssim_median": 0.1764555711968247
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.005079526736492923,
+            "ssim_median": 0.18129569401676798
+          },
+          "target_SD": {
+            "spearman_median": -0.008102988797912427,
+            "ssim_median": 0.24134812595523247
+          }
+        }
+      },
+      {
+        "block": "block6",
+        "layers_reinitialized": 32,
+        "spearman": {
+          "n": 392,
+          "median": -0.016903775119865606,
+          "q25": -0.131324165353931,
+          "q75": 0.1095309768872791,
+          "mean": -0.006727490742207275
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.22834195272314506,
+          "q25": 0.15518543663372156,
+          "q75": 0.318393736536154,
+          "mean": 0.2438728128907303
+        },
+        "share_empty_randomized": 0.2783333333333333,
+        "median_abs_dprob": 0.19839351375897726,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.03166037748854882,
+            "ssim_median": 0.2584302995819635
+          },
+          "source_fake": {
+            "spearman_median": 0.06292759388599903,
+            "ssim_median": 0.20810888366821295
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.06514071522286809,
+            "ssim_median": 0.21292087098364954
+          },
+          "target_SD": {
+            "spearman_median": -0.009090863067565099,
+            "ssim_median": 0.25319858747467605
+          }
+        }
+      },
+      {
+        "block": "block5",
+        "layers_reinitialized": 24,
+        "spearman": {
+          "n": 207,
+          "median": -0.00926454190351618,
+          "q25": -0.09622178840981532,
+          "q75": 0.15098055353128992,
+          "mean": 0.04882707651876591
+        },
+        "ssim": {
+          "n": 395,
+          "median": 0.4386287277543437,
+          "q25": 0.26548807757373294,
+          "q75": 0.6193891938233367,
+          "mean": 0.43915371011863374
+        },
+        "share_empty_randomized": 0.785,
+        "median_abs_dprob": 0.1594848930835724,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.03203217766478604,
+            "ssim_median": 0.5497566315623236
+          },
+          "source_fake": {
+            "spearman_median": 0.028410715864243475,
+            "ssim_median": 0.3079186147548136
+          },
+          "target_FFHQ": {
+            "spearman_median": 0.02621499086928434,
+            "ssim_median": 0.393724717260728
+          },
+          "target_SD": {
+            "spearman_median": -0.02976810451299001,
+            "ssim_median": 0.47033517504953726
+          }
+        }
+      },
+      {
+        "block": "block4",
+        "layers_reinitialized": 24,
+        "spearman": {
+          "n": 390,
+          "median": -0.0691936567119978,
+          "q25": -0.18473001893909835,
+          "q75": 0.08129183194143341,
+          "mean": -0.04245462567925517
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.28369833751365103,
+          "q25": 0.19046221759334686,
+          "q75": 0.371439950610132,
+          "mean": 0.29309195901421214
+        },
+        "share_empty_randomized": 0.31,
+        "median_abs_dprob": 0.16848625739415488,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.12687047617760622,
+            "ssim_median": 0.29725178486275927
+          },
+          "source_fake": {
+            "spearman_median": -0.004318055098240972,
+            "ssim_median": 0.23213006235611033
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.049738188349734425,
+            "ssim_median": 0.2600485161498949
+          },
+          "target_SD": {
+            "spearman_median": -0.08796642392990546,
+            "ssim_median": 0.32377761610591166
+          }
+        }
+      },
+      {
+        "block": "block3",
+        "layers_reinitialized": 16,
+        "spearman": {
+          "n": 346,
+          "median": -0.05320270802908917,
+          "q25": -0.1277384482905165,
+          "q75": 0.11687430652581529,
+          "mean": 0.006336276473982641
+        },
+        "ssim": {
+          "n": 399,
+          "median": 0.4035626906857382,
+          "q25": 0.2516104281576401,
+          "q75": 0.5719549593005919,
+          "mean": 0.41126526216648446
+        },
+        "share_empty_randomized": 0.535,
+        "median_abs_dprob": 0.1446687877178192,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.10311482742774605,
+            "ssim_median": 0.48890057025680217
+          },
+          "source_fake": {
+            "spearman_median": 0.03050608630634242,
+            "ssim_median": 0.3271332545587996
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.006664407261705766,
+            "ssim_median": 0.3609230669769308
+          },
+          "target_SD": {
+            "spearman_median": -0.061969358649507485,
+            "ssim_median": 0.44188221271095873
+          }
+        }
+      },
+      {
+        "block": "block2",
+        "layers_reinitialized": 16,
+        "spearman": {
+          "n": 386,
+          "median": -0.012382561663025357,
+          "q25": -0.11437758894975615,
+          "q75": 0.11963962502006807,
+          "mean": 0.008612651193504649
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.3653076198342776,
+          "q25": 0.21647774987981291,
+          "q75": 0.4923742811765617,
+          "mean": 0.35826088269247136
+        },
+        "share_empty_randomized": 0.26999999999999996,
+        "median_abs_dprob": 0.15588154395421347,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.04962848430448062,
+            "ssim_median": 0.45234817656822196
+          },
+          "source_fake": {
+            "spearman_median": 0.059894663602279484,
+            "ssim_median": 0.27930928404119587
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.004305923700871471,
+            "ssim_median": 0.32963441453340125
+          },
+          "target_SD": {
+            "spearman_median": -0.036841373285069604,
+            "ssim_median": 0.39468577130911164
+          }
+        }
+      },
+      {
+        "block": "block1",
+        "layers_reinitialized": 6,
+        "spearman": {
+          "n": 392,
+          "median": -0.03681098633114668,
+          "q25": -0.18483444313744568,
+          "q75": 0.16072959292813804,
+          "mean": -0.00607105957125974
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.1294123985516688,
+          "q25": 0.030230951643932934,
+          "q75": 0.2011282744182017,
+          "mean": 0.12957035023615535
+        },
+        "share_empty_randomized": 0.04666666666666667,
+        "median_abs_dprob": 0.1963223914305369,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.06689017581237475,
+            "ssim_median": 0.1251214787400035
+          },
+          "source_fake": {
+            "spearman_median": 0.0961934084464641,
+            "ssim_median": 0.16857072093708725
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.04387283594083907,
+            "ssim_median": 0.12356721852144231
+          },
+          "target_SD": {
+            "spearman_median": -0.1400281068313672,
+            "ssim_median": 0.07951429498757051
+          }
+        }
+      },
+      {
+        "block": "stem",
+        "layers_reinitialized": 2,
+        "spearman": {
+          "n": 392,
+          "median": -0.02923446690609951,
+          "q25": -0.1601334770351697,
+          "q75": 0.14214504446065043,
+          "mean": -0.004195973016023605
+        },
+        "ssim": {
+          "n": 400,
+          "median": 0.17071974384530733,
+          "q25": 0.09896788137583465,
+          "q75": 0.26400972366968944,
+          "mean": 0.19022292729318616
+        },
+        "share_empty_randomized": 0.04499999999999999,
+        "median_abs_dprob": 0.1876973956823349,
+        "by_subset": {
+          "source_real": {
+            "spearman_median": -0.027868545565331637,
+            "ssim_median": 0.1989480938590083
+          },
+          "source_fake": {
+            "spearman_median": 0.0612007056527655,
+            "ssim_median": 0.18391324329911196
+          },
+          "target_FFHQ": {
+            "spearman_median": -0.036870704618394805,
+            "ssim_median": 0.16682220133270972
+          },
+          "target_SD": {
+            "spearman_median": -0.07639060307927631,
+            "ssim_median": 0.15269939143972838
+          }
+        }
+      }
+    ],
+    "seconds": 3003.1677901744843
+  }
+}

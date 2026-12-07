@@ -8,3 +8,4 @@ scipy>=1.13
 scikit-learn>=1.6
 pillow>=10.0
 matplotlib>=3.8
+statsmodels>=0.14  # analysis/extra_analyses.py (power analysis, likelihood-ratio tests)

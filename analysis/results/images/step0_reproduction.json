@@ -1,0 +1,37 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.18",
+  "tensorflow": "2.21.0",
+  "keras": "3.14.0",
+  "numpy": "2.4.4",
+  "CustomCNN": {
+    "n": 2144,
+    "max_abs_dprob": 2.1186996457256413e-07,
+    "mean_abs_dprob": 5.587168234457817e-08,
+    "decisions_identical": 2144,
+    "cam_max_abs_diff": 0.0004307413473725319,
+    "cam_corr_min": 0.9999998571433916,
+    "cam_corr_median": 0.9999999999991777,
+    "cams_compared": 2144,
+    "empty_maps_archived": 0,
+    "empty_maps_reproduced": 0,
+    "empty_maps_same_images": true,
+    "seconds": 11.432894945144653,
+    "pass": true
+  },
+  "EfficientNetB0": {
+    "n": 2144,
+    "max_abs_dprob": 1.411179733290524e-06,
+    "mean_abs_dprob": 2.1067612737522322e-07,
+    "decisions_identical": 2144,
+    "cam_max_abs_diff": 8.378177881240845e-05,
+    "cam_corr_min": 0.9999999965257498,
+    "cam_corr_median": 0.9999999999976591,
+    "cams_compared": 2094,
+    "empty_maps_archived": 50,
+    "empty_maps_reproduced": 50,
+    "empty_maps_same_images": true,
+    "seconds": 16.974848985671997,
+    "pass": true
+  }
+}
